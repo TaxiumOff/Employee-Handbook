@@ -1,0 +1,11 @@
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.csproj.AssemblyReference.cache
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\PluginInfo.cs
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.AssemblyInfoInputs.cache
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.AssemblyInfo.cs
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.csproj.CoreCompileInputs.cache
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\bin\Debug\netstandard2.1\employeeHandbook.deps.json
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\bin\Debug\netstandard2.1\employeeHandbook.dll
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\bin\Debug\netstandard2.1\employeeHandbook.pdb
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.dll
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.pdb

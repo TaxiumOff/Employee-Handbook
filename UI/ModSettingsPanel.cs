@@ -183,11 +183,24 @@ namespace employeeHandbook.UI
                 Setting.EasyMode,
                 ScaleRect(20f, 188f, WindowWidth - 40f, 88f),
                 "Easy Mode",
-                "A gentler experience for new employees. Gameplay changes are coming soon.",
+                DescribeEasyMode(),
                 ModConfig.EasyModeEnabled.Value,
                 _easyModeTransition,
                 _easyModePress);
             DrawFooter();
+        }
+
+        /// <summary>
+        /// Builds the Easy Mode description with the current teleport key so the panel
+        /// stays accurate when the key is changed in the config file.
+        /// </summary>
+        private static string DescribeEasyMode()
+        {
+            string key = ModConfig.TeleportKey != null
+                ? ModConfig.TeleportKey.Value.MainKey.ToString()
+                : "F2";
+
+            return $"Boosted movement, no fall damage, and press {key} to teleport to the ship.";
         }
 
         private void DrawHeader()

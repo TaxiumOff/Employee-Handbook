@@ -9,3 +9,4 @@ C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\bin\Debug\netstan
 C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\bin\Debug\netstandard2.1\employeeHandbook.pdb
 C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.dll
 C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.pdb
+C:\Users\ilian\Documents\Dev\employeeHandbook\employeeHandbook\obj\Debug\netstandard2.1\employeeHandbook.sourcelink.json

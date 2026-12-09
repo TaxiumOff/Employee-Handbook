@@ -18,6 +18,9 @@ namespace employeeHandbook.UI
         {
             internal string Title;
             internal string Body;
+            // Critical tips are Easy Mode safety hints. They stay visible even when
+            // the regular handbook tips are turned off.
+            internal bool IsCritical;
         }
 
         private const int MaxQueuedTips = 6;
@@ -30,6 +33,7 @@ namespace employeeHandbook.UI
 
         private Tip _current;
         private bool _hasTip;
+        private bool _currentIsCritical;
         private float _elapsed;
         private float _duration;
         private QuickMenuManager _quickMenu;
@@ -38,25 +42,34 @@ namespace employeeHandbook.UI
         /// Adds a tip to the queue. Returns false when the queue is full so the
         /// caller can try again on a later frame instead of losing the tip.
         /// </summary>
-        internal static bool Enqueue(string title, string body)
+        internal static bool Enqueue(string title, string body, bool critical = false)
         {
             if (Pending.Count >= MaxQueuedTips)
             {
                 return false;
             }
 
-            Pending.Enqueue(new Tip { Title = title, Body = body });
+            Pending.Enqueue(new Tip { Title = title, Body = body, IsCritical = critical });
             return true;
         }
 
         private void Update()
         {
-            // Turning tips off should also remove anything still waiting in the queue.
-            if (ModConfig.TipsEnabled != null && !ModConfig.TipsEnabled.Value)
+            bool tipsEnabled = ModConfig.TipsEnabled == null || ModConfig.TipsEnabled.Value;
+
+            // Turning regular tips off should remove normal advice, but urgent Easy
+            // Mode hints (such as the drowning teleport reminder) must stay visible.
+            if (!tipsEnabled)
             {
-                Pending.Clear();
-                _hasTip = false;
-                return;
+                if (_hasTip && !_currentIsCritical)
+                {
+                    _hasTip = false;
+                }
+
+                if (HasNonCriticalPending())
+                {
+                    DiscardNonCriticalTips();
+                }
             }
 
             if (_hasTip && _elapsed >= _duration)
@@ -87,6 +100,7 @@ namespace employeeHandbook.UI
             }
 
             _current = Pending.Dequeue();
+            _currentIsCritical = _current.IsCritical;
             _hasTip = true;
             _elapsed = 0f;
 
@@ -97,6 +111,38 @@ namespace employeeHandbook.UI
                 MaxDuration);
 
             return true;
+        }
+
+        /// <summary>
+        /// True when the queue still contains at least one regular (non-critical) tip.
+        /// </summary>
+        private static bool HasNonCriticalPending()
+        {
+            foreach (Tip tip in Pending)
+            {
+                if (!tip.IsCritical)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Removes regular tips from the queue while keeping critical hints in order.
+        /// </summary>
+        private static void DiscardNonCriticalTips()
+        {
+            int count = Pending.Count;
+            for (int i = 0; i < count; i++)
+            {
+                Tip tip = Pending.Dequeue();
+                if (tip.IsCritical)
+                {
+                    Pending.Enqueue(tip);
+                }
+            }
         }
 
         private void OnGUI()
